@@ -1,0 +1,83 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Meta Generator</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body class="py-5">
+
+<div class="container" style="max-width: 680px;">
+
+	<h1 class="h4 mb-1">Meta Tag Generator</h1>
+	<p class="text-secondary mb-4">Paste a content blurb and get an SEO-ready meta description and keywords.</p>
+
+	<!-- Error alert -->
+	<div class="alert alert-danger d-none" data-meta="error" role="alert"></div>
+
+	<!-- Form -->
+	<form id="meta-generator-form" novalidate>
+
+		<div class="mb-3">
+			<label for="blurb" class="form-label">Content Blurb</label>
+			<textarea
+				id="blurb"
+				class="form-control"
+				rows="6"
+				placeholder="Describe what this page is about…"
+				data-meta="blurb"
+				required
+			></textarea>
+			<div class="d-flex justify-content-end mt-1">
+				<small class="text-secondary" data-meta="char-count">0 / 2000</small>
+			</div>
+		</div>
+
+		<button type="submit" class="btn btn-primary" data-meta="submit">
+			<span data-meta="btn-spinner" class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
+			<span data-meta="btn-text">Generate</span>
+		</button>
+
+	</form>
+
+	<!-- Results -->
+	<div class="mt-4 d-none" data-meta="results">
+
+		<hr>
+
+		<!-- Meta Description -->
+		<div class="mb-3">
+			<div class="d-flex justify-content-between align-items-center mb-1">
+				<label class="form-label mb-0 fw-semibold">Meta Description</label>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-meta-copy="meta-description">Copy</button>
+			</div>
+			<div class="form-control bg-body-secondary" data-meta="meta-description" style="min-height: 3rem; white-space: pre-wrap;"></div>
+			<div class="mt-1 text-end" data-meta="meta-desc-chars"></div>
+		</div>
+
+		<!-- Keywords -->
+		<div class="mb-3">
+			<div class="d-flex justify-content-between align-items-center mb-1">
+				<label class="form-label mb-0 fw-semibold">Keywords</label>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-meta-copy="keywords">Copy all</button>
+			</div>
+			<div data-meta="keywords" class="pt-1"></div>
+		</div>
+
+	</div>
+
+</div>
+
+<script src="js/MetaGenerator.js"></script>
+<script>
+	const gen = new MetaGenerator({
+		endpoint: '/api/generate-meta.php',
+		formId:   'meta-generator-form',
+	});
+	gen.init();
+</script>
+
+</body>
+</html>
