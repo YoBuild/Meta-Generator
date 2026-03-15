@@ -11,7 +11,7 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"MetaGenerator\\": "src/MetaGenerator/"
+			"Yohns\\MetaGen\\": "src/MetaGenerator/"
 		}
 	},
 	"minimum-stability": "stable"

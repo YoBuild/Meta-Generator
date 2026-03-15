@@ -3,15 +3,13 @@
 
 declare(strict_types=1);
 
-namespace MetaGenerator;
+namespace Yohns\MetaGen;
 
-abstract class AbstractMetaGenerator implements MetaGeneratorInterface
-{
+abstract class AbstractMetaGenerator implements MetaGeneratorInterface {
 	/**
 	 * Build the prompt sent to whichever AI provider is active.
 	 */
-	protected function buildPrompt(string $blurb): string
-	{
+	protected function buildPrompt(string $blurb): string {
 		return <<<PROMPT
 		You are an SEO expert. Based on the content blurb below, generate:
 		1. A meta description (maximum 160 characters, compelling, naturally includes the primary keyword)
@@ -34,8 +32,7 @@ abstract class AbstractMetaGenerator implements MetaGeneratorInterface
 	 * @return array{meta_description: string, keywords: string[]}
 	 * @throws \RuntimeException
 	 */
-	protected function parseResponse(string $raw): array
-	{
+	protected function parseResponse(string $raw): array {
 		// Strip any accidental markdown code fences
 		$json = preg_replace('/```(?:json)?\s*|\s*```/', '', trim($raw));
 

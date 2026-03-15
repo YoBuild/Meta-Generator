@@ -1,4 +1,5 @@
 vendor/
 .vscode/
+storage/
 
 /config/ai.php

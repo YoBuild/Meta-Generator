@@ -3,20 +3,19 @@
 
 declare(strict_types=1);
 
-namespace MetaGenerator;
+namespace Yohns\MetaGen;
 
-class ClaudeMetaGenerator extends AbstractMetaGenerator
-{
-	private const API_URL     = 'https://api.anthropic.com/v1/messages';
+class ClaudeMetaGenerator extends AbstractMetaGenerator {
+	private const API_URL = 'https://api.anthropic.com/v1/messages';
 	private const API_VERSION = '2023-06-01';
 
 	public function __construct(
 		private readonly string $apiKey,
 		private readonly string $model = 'claude-haiku-4-5-20251001',
-	) {}
+	) {
+	}
 
-	public function generate(string $blurb): array
-	{
+	public function generate(string $blurb): array {
 		$payload = json_encode([
 			'model'      => $this->model,
 			'max_tokens' => 512,
@@ -42,7 +41,7 @@ class ClaudeMetaGenerator extends AbstractMetaGenerator
 		}
 
 		$decoded = json_decode($body, true);
-		$text    = $decoded['content'][0]['text'] ?? '';
+		$text = $decoded['content'][0]['text'] ?? '';
 
 		if ($text === '') {
 			throw new \RuntimeException('Claude returned an empty response');
@@ -54,8 +53,7 @@ class ClaudeMetaGenerator extends AbstractMetaGenerator
 	/**
 	 * @return array{0: string, 1: int}
 	 */
-	private function post(string $payload, array $headers): array
-	{
+	private function post(string $payload, array $headers): array {
 		$ch = curl_init(self::API_URL);
 
 		curl_setopt_array($ch, [
@@ -66,9 +64,9 @@ class ClaudeMetaGenerator extends AbstractMetaGenerator
 			CURLOPT_TIMEOUT        => 30,
 		]);
 
-		$body     = (string) curl_exec($ch);
+		$body = (string) curl_exec($ch);
 		$httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-		$curlErr  = curl_error($ch);
+		$curlErr = curl_error($ch);
 
 		curl_close($ch);
 

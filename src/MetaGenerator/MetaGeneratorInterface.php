@@ -3,7 +3,7 @@
 
 declare(strict_types=1);
 
-namespace MetaGenerator;
+namespace Yohns\MetaGen;
 
 interface MetaGeneratorInterface {
 	/**
