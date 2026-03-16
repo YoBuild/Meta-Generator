@@ -11,8 +11,8 @@ use Yohns\MetaGen\MetaDescriptionTooShortException;
 /**
  * Concrete subclass to expose protected parseResponse() for testing.
  */
-class TestableParser extends AbstractMetaGenerator implements \Yohns\MetaGen\MetaGeneratorInterface {
-	public function generate(string $blurb): array {
+class TestableParser extends AbstractMetaGenerator {
+	protected function callApi(string $prompt): array {
 		return [];
 	}
 

@@ -7,6 +7,29 @@ namespace Yohns\MetaGen;
 
 abstract class AbstractMetaGenerator implements MetaGeneratorInterface {
 	/**
+	 * Call the AI API with the given prompt and return parsed results.
+	 */
+	abstract protected function callApi(string $prompt): array;
+
+	public function generate(string $blurb): array {
+		$prompt = $this->buildPrompt($blurb);
+
+		try {
+			return $this->callApi($prompt);
+		} catch (MetaDescriptionTooShortException $e) {
+			// Retry once with a stricter prompt
+			try {
+				return $this->callApi(
+					$prompt . "\n\nIMPORTANT: The meta description must be at least 120 characters. Expand it with more detail."
+				);
+			} catch (MetaDescriptionTooShortException $e2) {
+				// Accept the short result rather than looping
+				return $e2->getData();
+			}
+		}
+	}
+
+	/**
 	 * Build the prompt sent to whichever AI provider is active.
 	 */
 	protected function buildPrompt(string $blurb): string {

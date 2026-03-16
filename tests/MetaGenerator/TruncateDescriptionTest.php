@@ -10,8 +10,8 @@ use Yohns\MetaGen\AbstractMetaGenerator;
 /**
  * Concrete subclass to expose protected truncateDescription() for testing.
  */
-class TestableTruncator extends AbstractMetaGenerator implements \Yohns\MetaGen\MetaGeneratorInterface {
-	public function generate(string $blurb): array {
+class TestableTruncator extends AbstractMetaGenerator {
+	protected function callApi(string $prompt): array {
 		return [];
 	}
 
