@@ -14,5 +14,13 @@
 			"Yohns\\MetaGen\\": "src/MetaGenerator/"
 		}
 	},
-	"minimum-stability": "stable"
+	"autoload-dev": {
+		"psr-4": {
+			"Yohns\\MetaGen\\Tests\\": "tests/MetaGenerator/"
+		}
+	},
+	"minimum-stability": "stable",
+	"require-dev": {
+		"phpunit/phpunit": "^12.5"
+	}
 }

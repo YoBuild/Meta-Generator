@@ -18,12 +18,45 @@ abstract class AbstractMetaGenerator implements MetaGeneratorInterface {
 		Rules:
 		- Respond ONLY with valid JSON. No markdown, no code fences, no extra text.
 		- Use this exact structure: {"meta_description": "...", "keywords": ["kw1", "kw2", ...]}
+		- Responses must be brief and concise.
 		- meta_description must be 120–160 characters
 		- keywords must be lowercase, single words or short phrases
 
 		Content blurb:
 		{$blurb}
 		PROMPT;
+	}
+
+	/**
+	 * Smart-truncate a meta description to fit within 160 characters.
+	 * Prefers sentence boundaries, falls back to word boundaries, then hard cut.
+	 */
+	protected function truncateDescription(string $desc): string {
+		if (mb_strlen($desc) <= 160) {
+			return $desc;
+		}
+
+		// Try sentence boundary (. ? !) where result is 120-160 chars
+		$candidate = mb_substr($desc, 0, 160);
+		$lastSentence = 0;
+		foreach (['.', '?', '!'] as $punct) {
+			$pos = mb_strrpos($candidate, $punct);
+			if ($pos !== false && ($pos + 1) >= 120 && ($pos + 1) > $lastSentence) {
+				$lastSentence = $pos + 1;
+			}
+		}
+		if ($lastSentence > 0) {
+			return mb_substr($desc, 0, $lastSentence);
+		}
+
+		// Fall back to word boundary (last space at or before 160)
+		$lastSpace = mb_strrpos($candidate, ' ');
+		if ($lastSpace !== false && $lastSpace > 0) {
+			return rtrim(mb_substr($desc, 0, $lastSpace));
+		}
+
+		// Hard cut as final fallback
+		return mb_substr($desc, 0, 160);
 	}
 
 	/**
