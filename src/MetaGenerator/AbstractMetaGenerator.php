@@ -18,9 +18,13 @@ abstract class AbstractMetaGenerator implements MetaGeneratorInterface {
 		Rules:
 		- Respond ONLY with valid JSON. No markdown, no code fences, no extra text.
 		- Use this exact structure: {"meta_description": "...", "keywords": ["kw1", "kw2", ...]}
-		- Responses must be brief and concise.
-		- meta_description must be 120–160 characters
+		- meta_description must be 120–160 characters. Count carefully; if over 160, rewrite shorter.
 		- keywords must be lowercase, single words or short phrases
+		- Responses must be brief and concise
+		- Do NOT include the brand/site name in the meta description
+		- Start with an action verb or compelling hook, not "This page..."
+		- Do not use filler phrases like "Discover", "Learn more about", "Welcome to"
+		- Do not repeat the same keyword in both the description and the keywords list
 
 		Content blurb:
 		{$blurb}
@@ -80,12 +84,26 @@ abstract class AbstractMetaGenerator implements MetaGeneratorInterface {
 			throw new \RuntimeException('Unexpected AI response structure: ' . $raw);
 		}
 
-		return [
+		$result = [
 			'meta_description' => trim($data['meta_description']),
 			'keywords'         => array_values(array_filter(
 				array_map('trim', $data['keywords']),
 				fn(string $k): bool => $k !== ''
 			)),
 		];
+
+		$descLen = mb_strlen($result['meta_description']);
+
+		// Too short — signal provider to retry
+		if ($descLen < 80) {
+			throw new MetaDescriptionTooShortException($result);
+		}
+
+		// Too long — smart truncate
+		if ($descLen > 160) {
+			$result['meta_description'] = $this->truncateDescription($result['meta_description']);
+		}
+
+		return $result;
 	}
 }
